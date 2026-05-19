@@ -95,38 +95,38 @@ raw-data.csv
 
 The pipeline processes 34 source columns plus 3 columns added during transformation:
 
-| Domain | Columns |
-|--------|---------|
+| Domain         | Columns                                                                                                                                                           |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Production Run | `run_id`, `run_date`, `shift`, `operator`, `planned_units`, `actual_units`, `defective_units`, `efficiency_pct`, `downtime_mins`, `yield_pct` |
-| Plant | `plant_name`, `plant_city`, `plant_country`, `plant_type`, `plant_capacity`, `employees_count` |
-| Product | `product_code`, `product_name`, `product_category`, `unit_cost`, `target_price`, `lead_time_days` |
-| Quality | `total_checks`, `total_sampled`, `total_passed`, `total_failed`, `defect_rate_pct`, `primary_defect_type`, `primary_severity` |
-| Equipment | `equipment_name`, `equipment_type`, `equipment_status`, `equipment_efficiency_pct`, `days_since_maintenance` |
-| Derived | `defect_rate` |
-| Audit | `_pipeline_version`, `_processed_at` |
+| Plant          | `plant_name`, `plant_city`, `plant_country`, `plant_type`, `plant_capacity`, `employees_count`                                                        |
+| Product        | `product_code`, `product_name`, `product_category`, `unit_cost`, `target_price`, `lead_time_days`                                                     |
+| Quality        | `total_checks`, `total_sampled`, `total_passed`, `total_failed`, `defect_rate_pct`, `primary_defect_type`, `primary_severity`                       |
+| Equipment      | `equipment_name`, `equipment_type`, `equipment_status`, `equipment_efficiency_pct`, `days_since_maintenance`                                            |
+| Derived        | `defect_rate`                                                                                                                                                   |
+| Audit          | `_pipeline_version`, `_processed_at`                                                                                                                          |
 
 ---
 
 ## Data Quality Rules
 
-| Issue | Detection | Fix |
-|-------|-----------|-----|
-| 1,910 null `efficiency_pct` values | Validator optional-null check | Filled with column median (79.91) |
-| 6 rows `efficiency_pct` out of range (4 above 100, 2 below 0) | Validator range check | Clipped to [0.0, 100.0] |
-| 3,073 null `downtime_mins` values | Validator optional-null check | Filled with column median (59.00) |
-| 17,997 nulls across quality check columns (46.8% of runs) | Validator optional-null check | Filled with 0.0 (no check performed = zero activity) |
-| 20,732 null `primary_defect_type` values | Validator optional-null check | Filled with `"None"` |
-| 25,068 null `primary_severity` values | Validator optional-null check | Filled with `"None"` |
-| 38,430 null `days_since_maintenance` values (100% null) | Profiler reports fully-null column | Filled with per-`equipment_type` median; fallback to 0.0 |
-| 3 rows `defective_units > actual_units` | Validator domain check | `defective_units` capped at `actual_units` |
-| 1 row `actual_units = 0` | Validator domain check | Flagged as warning; row retained and repaired |
+| Issue                                                           | Detection                          | Fix                                                        |
+| --------------------------------------------------------------- | ---------------------------------- | ---------------------------------------------------------- |
+| 1,910 null `efficiency_pct` values                            | Validator optional-null check      | Filled with column median (79.91)                          |
+| 6 rows `efficiency_pct` out of range (4 above 100, 2 below 0) | Validator range check              | Clipped to [0.0, 100.0]                                    |
+| 3,073 null `downtime_mins` values                             | Validator optional-null check      | Filled with column median (59.00)                          |
+| 17,997 nulls across quality check columns (46.8% of runs)       | Validator optional-null check      | Filled with 0.0 (no check performed = zero activity)       |
+| 20,732 null `primary_defect_type` values                      | Validator optional-null check      | Filled with `"None"`                                     |
+| 25,068 null `primary_severity` values                         | Validator optional-null check      | Filled with `"None"`                                     |
+| 38,430 null `days_since_maintenance` values (100% null)       | Profiler reports fully-null column | Filled with per-`equipment_type` median; fallback to 0.0 |
+| 3 rows `defective_units > actual_units`                       | Validator domain check             | `defective_units` capped at `actual_units`             |
+| 1 row `actual_units = 0`                                      | Validator domain check             | Flagged as warning; row retained and repaired              |
 
 ---
 
 ## Derived Columns
 
-| Column | Formula |
-|--------|---------|
+| Column          | Formula                                                                                                     |
+| --------------- | ----------------------------------------------------------------------------------------------------------- |
 | `defect_rate` | `defective_units / actual_units × 100` — clipped 0–100, rounded to 4dp; 0.0 where `actual_units = 0` |
 
 ---
@@ -135,10 +135,10 @@ The pipeline processes 34 source columns plus 3 columns added during transformat
 
 Every output row carries two pipeline audit columns:
 
-| Column | Value |
-|--------|-------|
+| Column                | Value                                                             |
+| --------------------- | ----------------------------------------------------------------- |
 | `_pipeline_version` | Pipeline version string from `pipeline.yaml` (e.g. `"1.0.0"`) |
-| `_processed_at` | UTC timestamp of the pipeline run (ISO 8601) |
+| `_processed_at`     | UTC timestamp of the pipeline run (ISO 8601)                      |
 
 ---
 

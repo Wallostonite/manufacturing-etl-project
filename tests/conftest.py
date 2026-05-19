@@ -3,7 +3,7 @@
 import pytest
 import pandas as pd
 
-
+#code for fixtures providing sample configurations and dataframes for testing the ETL pipeline
 @pytest.fixture
 def pipeline_config(tmp_path):
     return {
