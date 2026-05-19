@@ -33,7 +33,7 @@ def test_extract_all_columns_as_strings(tmp_path, sample_df, pipeline_config):
     config = {**pipeline_config, "paths": {**pipeline_config["paths"], "raw_data": str(csv_path)}}
     result = Extractor(config).extract()
     for col in result.columns:
-        assert result[col].dtype == object
+        assert pd.api.types.is_string_dtype(result[col])
 
 
 def test_extract_expected_columns(tmp_path, sample_df, pipeline_config):
