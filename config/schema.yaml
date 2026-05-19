@@ -1,0 +1,158 @@
+columns:
+  - name: run_id
+    type: integer
+    required: true
+
+  - name: run_date
+    type: date
+    required: true
+
+  - name: shift
+    type: string
+    required: true
+
+  - name: operator
+    type: string
+    required: true
+
+  - name: planned_units
+    type: integer
+    required: true
+    min: 1
+
+  - name: actual_units
+    type: integer
+    required: true
+    min: 0
+
+  - name: defective_units
+    type: integer
+    required: true
+    min: 0
+
+  - name: efficiency_pct
+    type: float
+    required: false
+    min: 0.0
+    max: 100.0
+
+  - name: downtime_mins
+    type: float
+    required: false
+    min: 0.0
+
+  - name: yield_pct
+    type: float
+    required: true
+    min: 0.0
+    max: 100.0
+
+  - name: plant_name
+    type: string
+    required: true
+
+  - name: plant_city
+    type: string
+    required: true
+
+  - name: plant_country
+    type: string
+    required: true
+
+  - name: plant_type
+    type: string
+    required: true
+
+  - name: plant_capacity
+    type: integer
+    required: true
+    min: 1
+
+  - name: employees_count
+    type: integer
+    required: true
+    min: 1
+
+  - name: product_code
+    type: string
+    required: true
+
+  - name: product_name
+    type: string
+    required: true
+
+  - name: product_category
+    type: string
+    required: true
+
+  - name: unit_cost
+    type: float
+    required: true
+    min: 0.01
+
+  - name: target_price
+    type: float
+    required: true
+    min: 0.01
+
+  - name: lead_time_days
+    type: integer
+    required: true
+    min: 1
+
+  - name: total_checks
+    type: float
+    required: false
+    min: 0.0
+
+  - name: total_sampled
+    type: float
+    required: false
+    min: 0.0
+
+  - name: total_passed
+    type: float
+    required: false
+    min: 0.0
+
+  - name: total_failed
+    type: float
+    required: false
+    min: 0.0
+
+  - name: defect_rate_pct
+    type: float
+    required: false
+    min: 0.0
+    max: 100.0
+
+  - name: primary_defect_type
+    type: string
+    required: false
+
+  - name: primary_severity
+    type: string
+    required: false
+
+  - name: equipment_name
+    type: string
+    required: true
+
+  - name: equipment_type
+    type: string
+    required: true
+
+  - name: equipment_status
+    type: string
+    required: true
+
+  - name: equipment_efficiency_pct
+    type: float
+    required: true
+    min: 0.0
+    max: 100.0
+
+  - name: days_since_maintenance
+    type: float
+    required: false
+    min: 0.0

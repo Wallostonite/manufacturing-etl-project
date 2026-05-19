@@ -1,0 +1,36 @@
+pipeline:
+  name: precisioncraft-manufacturing-etl
+  version: "1.0.0"
+
+paths:
+  raw_data: data/raw/raw-data.csv
+  processed_data: data/processed/processed-data.csv
+  baseline_stats: data/baseline/baseline_stats.json
+  profiler_report: data/baseline/profiler_report.json
+  log_file: logs/pipeline.log
+
+logging:
+  level: INFO
+  format: "%(asctime)s | %(levelname)-7s | %(name)s | %(message)s"
+
+validation:
+  drop_invalid: false
+  max_efficiency_pct: 100.0
+  min_efficiency_pct: 0.0
+  min_actual_units: 0
+
+transformation:
+  fill_efficiency_nulls_strategy: median
+  fill_downtime_nulls_strategy: median
+  fill_quality_check_nulls: 0.0
+  fill_primary_defect_type_nulls: "None"
+  fill_primary_severity_nulls: "None"
+  fill_days_since_maintenance_strategy: equipment_type_median
+  clip_efficiency_pct:
+    lower: 0.0
+    upper: 100.0
+  derived_columns:
+    defect_rate: true
+  audit_columns:
+    _pipeline_version: true
+    _processed_at: true
